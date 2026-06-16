@@ -1,0 +1,16 @@
+[project]
+name = "mcp-db-connect"
+version = "0.1.0"
+description = "MCP server for direct database connectivity (SQLite, MySQL, PostgreSQL)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+mysql = ["pymysql>=1.1.0"]
+postgresql = ["psycopg2-binary>=2.9.0"]
+all = ["mcp-db-connect[mysql,postgresql]"]
+
+[project.scripts]
+mcp-db-connect = "mcp_db_connect.server:main"
